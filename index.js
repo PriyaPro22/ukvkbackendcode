@@ -9,8 +9,14 @@ import User from "./MODEL/user.js";
 const app = express();
 
 // Middleware
-app.use(cors());
-app.use(express.json());
+const cors = require("cors");
+
+app.use(cors({
+  origin: "https://ukvk.vercel.app",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
+
 
 // Root route
 app.get("/", (req, res) => {
