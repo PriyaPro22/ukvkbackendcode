@@ -1,7 +1,10 @@
+import dotenv from "dotenv";
+dotenv.config(); // 🔥 env load here
+
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
-import User from "./MODEL/user.js ";
+import User from "./MODEL/user.js";
 
 const app = express();
 
@@ -9,13 +12,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 🔹 MongoDB Connection
+// Root route
+app.get("/", (req, res) => {
+  res.send("✅ UKVK Backend is running");
+});
+
+// MongoDB Connection
 mongoose
-  .connect("mongodb://localhost:27017/UKVKSERVICES")
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch((err) => console.error("❌ MongoDB Error:", err));
 
-// 🔹 Login API
+// Login API
 app.post("/login", async (req, res) => {
   const { emailOrPhone, password } = req.body;
 
@@ -24,7 +32,6 @@ app.post("/login", async (req, res) => {
   }
 
   try {
-    // Save login data (demo purpose)
     const user = new User({ emailOrPhone, password });
     await user.save();
 
@@ -35,7 +42,7 @@ app.post("/login", async (req, res) => {
 });
 
 // Server Start
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
+  console.log(`🚀 Server running on port ${PORT}`);
 });
